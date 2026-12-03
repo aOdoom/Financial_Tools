@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Budget Planner</title>
+<meta name="description" content="Enter your monthly income, set each budget category, and see what's left over in real time." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/budget-planner.css" />
+</head>
+<body>
+<main class="narrow">
+  <nav class="crumb"><a href="index.html">&larr; All tools</a></nav>
+
+  <header class="page-header">
+    <h1>Budget Planner</h1>
+    <p>Enter your income, set each category, and see what's left over — in real time.</p>
+  </header>
+
+  <div class="income-row">
+    <label for="income">Monthly income</label>
+    <span class="income-prefix" aria-hidden="true">$</span>
+    <input type="number" id="income" value="4500" min="0" step="50" inputmode="decimal" />
+  </div>
+
+  <div class="summary">
+    <div class="metric"><div class="mlabel">Income</div><div class="mval" id="sIncome">$0</div></div>
+    <div class="metric"><div class="mlabel">Allocated</div><div class="mval" id="sAlloc">$0</div></div>
+    <div class="metric"><div class="mlabel">Remaining</div><div class="mval pos" id="sRemain">$0</div></div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar-labels"><span>0%</span><span id="barPct">0% allocated</span><span>100%</span></div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <div class="bar-footer">
+      <h2 class="section-label">Categories</h2>
+      <button type="button" class="reset-btn" id="resetBtn">Reset all to $0</button>
+    </div>
+  </div>
+
+  <div class="categories" id="catList"></div>
+
+  <form class="add-row" id="addForm">
+    <input type="text" id="newCatName" placeholder="Add a category…" aria-label="New category name" maxlength="40" />
+    <button type="submit" class="add-btn">+ Add</button>
+  </form>
+
+  <div class="actions">
+    <button type="button" class="pdf-btn" id="printBtn">Print / save as PDF</button>
+  </div>
+
+  <p class="disclaimer">Educational tool — not financial advice.</p>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/budget-planner.js"></script>
+</body>
+</html>

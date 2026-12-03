@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rent vs. Buy</title>
+<meta name="description" content="Compare renting and buying a home by the wealth each builds over time, not just the monthly cost." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/rent-vs-buy.css" />
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="index.html">&larr; All tools</a></nav>
+
+  <header class="page-header">
+    <h1>Rent vs. Buy</h1>
+    <p>Not "which is cheaper per month" — which one actually leaves you richer down the road, once you account for what you'd do with the money you didn't spend.</p>
+  </header>
+
+  <!-- HOME & RENT, SIDE BY SIDE -->
+  <div class="grid2 top-cards">
+    <!-- THE HOME & MORTGAGE -->
+    <div class="card">
+      <h2>Buying</h2>
+
+      <div class="field" style="margin-bottom:14px;">
+        <label for="priceMode">Home price</label>
+        <select id="priceMode">
+          <option value="direct">I know the price</option>
+          <option value="income">Figure it out from income</option>
+        </select>
+      </div>
+
+      <div class="grid2" id="priceDirectRow">
+        <div class="field"><label for="homePrice">Home price</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="homePrice" value="420000" step="5000" /></div></div>
+      </div>
+
+      <div class="grid2" id="priceIncomeRow" style="display:none;">
+        <div class="field"><label for="otherDebtMonthly">Other monthly debt</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="otherDebtMonthly" value="0" step="25" /></div></div>
+      </div>
+      <p class="footnote" id="affordabilityNote" style="display:none;"></p>
+
+      <div class="grid2 stack-sm" style="margin-bottom:10px;">
+        <div class="field" id="incomeField"><label for="grossIncome">Annual household income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="grossIncome" value="100000" step="1000" /></div></div>
+        <div class="field"><label for="filingStatus">Filing status</label>
+          <select id="filingStatus">
+            <option value="single">Single</option>
+            <option value="mfj">Married filing jointly</option>
+          </select>
+        </div>
+      </div>
+      <p class="footnote" id="taxInputsNote">Filing status sets how much profit is tax-free if you sell the home ($250K single, $500K married).</p>
+
+      <div class="grid3" style="margin-top:14px;">
+        <div class="field"><label for="downPct">Down payment</label><div class="unit-wrap"><input type="number" id="downPct" value="20" step="1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="mortgageRate">Mortgage rate</label><div class="unit-wrap"><input type="number" id="mortgageRate" value="6.4" step="0.1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="mortgageTerm">Mortgage term</label>
+          <select id="mortgageTerm">
+            <option value="30">30 years</option>
+            <option value="15">15 years</option>
+            <option value="10">10 years</option>
+          </select>
+        </div>
+      </div>
+      <p class="footnote" id="mortgageNote"></p>
+
+      <button type="button" class="advanced-toggle" id="advancedToggle" aria-expanded="false" aria-controls="advancedFields">Advanced settings <span id="advancedArrow" aria-hidden="true">▸</span></button>
+      <p class="footnote" id="advancedCollapsedNote"></p>
+
+      <div id="advancedFields" style="display:none; margin-top:10px;">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="costMode">Insurance &amp; maintenance as</label>
+          <select id="costMode">
+            <option value="percent">% of home value</option>
+            <option value="dollar">$ amount (grows with appreciation)</option>
+          </select>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="propertyTaxRate">Property tax</label><div class="unit-wrap"><input type="number" id="propertyTaxRate" value="1.1" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+
+          <div class="field" id="insurancePctField"><label for="insuranceRate">Homeowners insurance</label><div class="unit-wrap"><input type="number" id="insuranceRate" value="0.45" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field" id="insuranceDollarField" style="display:none;"><label for="insuranceDollarMonthly">Homeowners insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="insuranceDollarMonthly" value="150" step="10" /><span class="unit-suffix">/mo</span></div></div>
+
+          <div class="field" id="maintenancePctField"><label for="maintenanceRate" id="maintenanceRateLabel">Maintenance</label><div class="unit-wrap"><input type="number" id="maintenanceRate" value="1.0" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field" id="maintenanceDollarField" style="display:none;"><label for="maintenanceDollarMonthly" id="maintenanceDollarLabel">Maintenance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="maintenanceDollarMonthly" value="350" step="10" /><span class="unit-suffix">/mo</span></div></div>
+
+          <div class="field"><label for="hoaMonthly">HOA</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="hoaMonthly" value="0" step="10" /></div></div>
+          <div class="field"><label for="closingCostPct">Closing costs</label><div class="unit-wrap"><input type="number" id="closingCostPct" value="3" step="0.5" /><span class="unit-suffix">%</span></div></div>
+          <div class="field"><label for="pmiRate">PMI (if &lt;20% down)&nbsp;<span class="info" data-tip="Insurance that protects your lender, not you. It's only charged with less than 20% down, and it stops once you own 20% of the home."></span></label><div class="unit-wrap"><input type="number" id="pmiRate" value="0.5" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+
+          <div class="field span-2"><label for="itemize">Interest deduction&nbsp;<span class="info" data-tip="Leave this on “Not itemizing” unless you itemize your taxes. Most people take the standard deduction instead ($16,100 single / $32,200 married, 2026)."></span></label>
+            <select id="itemize">
+              <option value="no">Not itemizing</option>
+              <option value="yes">Itemizing</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="rentHouseToggle">Rent out part of this home?</label>
+        <select id="rentHouseToggle">
+          <option value="no">No</option>
+          <option value="yes">Yes — house hacking</option>
+        </select>
+      </div>
+      <div class="grid3" id="rentHouseFields" style="display:none; margin-top:10px;">
+        <div class="field"><label for="rentalIncomeMonthly">Rental income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentalIncomeMonthly" value="800" step="25" /></div></div>
+        <div class="field"><label for="vacancyRate">Vacancy rate&nbsp;<span class="info" data-tip="The share of the year the rented space sits empty between tenants."></span></label><div class="unit-wrap"><input type="number" id="vacancyRate" value="8" step="1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="rentalMaintenanceRate">Total home maintenance (while renting)</label><div class="unit-wrap"><input type="number" id="rentalMaintenanceRate" value="1.3" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+        <div class="field"><label for="rentalDurationYears">Rent out for (years)</label><input type="number" id="rentalDurationYears" value="10" step="1" min="1" /></div>
+      </div>
+      <p class="footnote" id="rentalTaxNote" style="display:none;"></p>
+    </div>
+
+    <!-- RENTING -->
+    <div class="card">
+      <h2>Renting</h2>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="rentMode">Comparable rent</label>
+        <select id="rentMode">
+          <option value="ratio">Estimate from home price</option>
+          <option value="direct">I know the rent</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field" id="rentRatioField"><label for="priceToRentRatio">Price-to-rent ratio&nbsp;<span class="info" data-tip="Home price ÷ one year of rent. Under 15 usually favors buying; over 20 usually favors renting."></span></label><input type="number" id="priceToRentRatio" value="18" step="0.5" /></div>
+        <div class="field" id="rentDirectField" style="display:none;"><label for="startRent">Monthly rent</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="startRent" value="1900" step="25" /></div></div>
+        <div class="field"><label for="rentersInsurance">Renters insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentersInsurance" value="15" step="5" /></div></div>
+      </div>
+      <p class="footnote" id="rentEstimateNote"></p>
+
+
+      <img class="renting-illustration" src="assets/img/renting-illustration.png" width="1672" height="941" alt="Illustration: a person relaxing in a hammock between two trees" />
+      <p class="footnote illustration-caption">Renting, summarized.</p>
+    </div>
+  </div>
+
+  <!-- THE KNOBS -->
+  <div class="card">
+    <h2>The knobs — stress-test the assumptions</h2>
+    <p class="sub">These four drive almost everything. Turn the dial, or type a number directly.</p>
+    <div class="grid4" id="knobRow">
+      <div class="knob" id="knob-appreciation" data-min="-2" data-max="8" data-step="0.1" data-value="3.5" data-suffix="%" data-name="Home appreciation / yr"></div>
+      <div class="knob" id="knob-rentGrowth" data-min="0" data-max="8" data-step="0.1" data-value="3" data-suffix="%" data-name="Rent growth / yr"></div>
+      <div class="knob" id="knob-investReturn" data-min="0" data-max="10" data-step="0.1" data-value="7" data-suffix="%" data-name="Investment return / yr"></div>
+      <div class="knob" id="knob-horizon" data-min="1" data-max="30" data-step="1" data-value="10" data-suffix="yr" data-name="Time horizon"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card">
+    <h2>At your selected horizon</h2>
+    <div class="headline-row">
+      <div class="headline headline-buy"><div class="big" id="buyNetWorth">—</div><div class="lbl">Buying: home equity (unrealized, while you hold it)</div></div>
+      <div class="headline headline-rent"><div class="big" id="rentNetWorth">—</div><div class="lbl">Renting: invested difference</div></div>
+      <div class="headline headline-winner"><div class="big" id="winnerGap">—</div><div class="lbl" id="winnerLbl">gap, holding the home</div></div>
+    </div>
+    <p class="footnote" id="incomeShortfallNote" style="display:none;"></p>
+
+    <p class="section-label-sm">If both were sold / liquidated at the horizon instead</p>
+    <div class="headline-row">
+      <div class="inputs-grid-combined">
+        <div class="field"><label for="sellingCostPct">Home selling cost %</label><input type="number" id="sellingCostPct" value="6" step="0.5" /></div>
+        <div class="field"><label for="capitalGainsRate">Capital gains rate %&nbsp;<span class="info" data-tip="Tax on your profit when you sell. On a home, the first $250K of profit ($500K if married) is tax-free, so most sellers owe nothing."></span></label><input type="number" id="capitalGainsRate" value="15" step="1" /></div>
+      </div>
+
+      <div class="values-stack">
+        <div class="values-stack-half">
+          <div class="values-stack-label">Home</div>
+          <div class="values-stack-num" id="ifSoldValue">—</div>
+        </div>
+        <div class="values-stack-half">
+          <div class="values-stack-label">Portfolio</div>
+          <div class="values-stack-num" id="ifLiquidatedValue">—</div>
+        </div>
+      </div>
+
+      <div class="headline headline-winner"><div class="big" id="ifSoldGap">—</div><div class="lbl" id="ifSoldLbl">difference</div></div>
+    </div>
+
+  </div>
+
+  <!-- MONEY NEVER RECOVERED -->
+  <div class="card">
+    <h2>Money you never get back</h2>
+    <p class="sub">Every dollar spent either becomes part of your net worth, or it's gone for good — this splits the two apart, for both sides.</p>
+    <div class="headline-row">
+      <div class="headline headline-buy"><div class="big" id="buyUnrecoverable">—</div><div class="lbl">Buying: spent and gone forever</div></div>
+      <div class="headline headline-rent"><div class="big" id="rentUnrecoverable">—</div><div class="lbl">Renting: spent and gone forever (100% of rent)</div></div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS: NET WORTH + MONEY SPENT, SIDE BY SIDE -->
+  <div class="grid2 top-cards chart-row">
+    <div class="card chart-card">
+      <h2>Net worth over time</h2>
+      <p class="sub">Buying = home equity. Renting = the invested difference.</p>
+      <div class="chart-body">
+        <div class="legend-row" id="netWorthLegend"></div>
+        <div class="chart-wrap"><canvas id="netWorthChart" role="img" aria-label="Net worth over time, buying versus renting"></canvas></div>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h2>Monthly cash outlay</h2>
+      <p class="sub">Buying = mortgage, tax, insurance, upkeep, HOA. Renting = rent + renters insurance.</p>
+      <div class="chart-body">
+        <div class="legend-row" id="cashOutlayLegend"></div>
+        <div class="chart-wrap"><canvas id="cashOutlayChart" role="img" aria-label="Monthly cash outlay by year, buying versus renting"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card assumptions-summary">
+    <h2>Assumptions &amp; what's not included</h2>
+    <ul>
+      <li>Nominal dollars throughout — no inflation adjustment. Both sides grow in the same terms, so it doesn't change who wins, only how to read the absolute size of the numbers.</li>
+      <li>Capital gains tax only applies above the $250K (single) / $500K (MFJ) Section 121 exclusion — most sellers owe $0. A possible 3.8% surtax above $200K/$250K MAGI isn't modeled.</li>
+      <li>If you hold the home until death and pass it to heirs instead of selling, step-up basis (IRC §1014) erases the gain and tax entirely — the top row's equity figure is the real number in that case, not the "if sold" row.</li>
+      <li>The "if sold" row taxes the renter's portfolio too, at the same capital gains rate — but with no $250K/$500K exclusion, since that's a primary-residence-only provision. Both sides stay untaxed in the top row (unrealized), and both get taxed in the bottom row (liquidated) — a fair comparison either way.</li>
+      <li>Routine maintenance prevents the home from losing value, but it isn't equity — it doesn't build wealth the way principal payments or appreciation do.</li>
+      <li>National price-to-rent ratio runs about 16–20 in 2026 — below 15 tends to favor buying, above 20 tends to favor renting (NAR/Zillow).</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">Educational estimate only — not financial advice. Uses the standard "invest the difference" method: whichever side costs less each month, that difference is assumed invested at the return rate above.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/rent-vs-buy.js"></script>
+</body>
+</html>
