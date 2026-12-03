@@ -1,43 +1,41 @@
-# Budget Planner
+# Money Tools — static site
 
-A free, interactive personal budget planner that runs entirely in your browser. No login required. No data collected. Everything stays on your device.
+Plain HTML/CSS/JS. No build step, no server code. Upload the whole folder to any static host
+(Netlify drag-and-drop, GitHub Pages, Cloudflare Pages, or any web server) with `index.html` at the root.
 
-**[Try it live →](https://aodoom.github.io/Budget_Planner/)**
+## Files
+```
+index.html               Homepage
+budget-planner.html      Budget Planner
+rent-vs-buy.html         Rent vs. Buy
+529-calculator.html      529 College Savings Calculator
+assets/css/site.css      Shared: colors, header, cards, tooltips, print styles
+assets/css/<page>.css    One per page, loaded after site.css
+assets/js/site.js        Shared: tooltips + money formatting (load first)
+assets/js/<page>.js      One per page
+assets/img/              Add renting-illustration.png here (see below)
+```
 
----
+## Before you publish: add the illustration
+Rent vs. Buy shows an illustration in the Renting card. Add your image as
+`assets/img/renting-illustration.png` — the name is case-sensitive on GitHub Pages.
+If you use another name or format, update the `src` on the `<img class="renting-illustration">`
+line in `rent-vs-buy.html`. Until it's added, the page hides the image instead of showing a broken icon.
+A web-friendly size helps load speed: about 1200px wide is plenty for this spot.
 
-## What it does
+## External resources
+- Google Fonts (Inter, Lora). If they fail to load, the pages fall back to system fonts.
+- Chart.js 4.4.1 from cdnjs (Rent vs. Buy only). If it fails to load, all numbers still
+  calculate and each chart area shows a short note instead.
 
-Enter your monthly income and allocate it across your expense categories. The planner shows you in real time how much you've allocated, how much remains, and how close you are to your limit — so you can make intentional decisions about where your money goes before the month starts.
+## Editing
+- Colors: the variables at the top of `assets/css/site.css`.
+- Info tooltips: add `<span class="info" data-tip="Your text"></span>` right after a label's
+  text, separated by `&nbsp;`. `site.js` builds the icon and handles mouse, keyboard, and touch.
+- Each page has its own `<title>` and `<meta name="description">` in the `<head>`.
 
-## Features
+## GitHub Pages
+Push this folder to a repository, then Settings → Pages → deploy from your main branch (root).
+`index.html` becomes the homepage.
 
-- **Enter your monthly income** — sliders and input fields automatically scale to your income as the maximum
-- **Allocate by slider or direct input** — drag to set an amount or type it directly
-- **Color-coded progress bar** — green when you have room, amber when you're above 90%, red when over budget
-- **Add and remove categories** — customize the list to match your actual expenses
-- **Rename any category** — click the label to edit it
-- **Export to PDF** — generates a clean two-column summary with your allocation bar included
-
-## How to use
-
-1. Enter your monthly take-home income in the field at the top
-2. Adjust the sliders or type amounts for each expense category
-3. Watch the allocation bar and remaining balance update in real time
-4. Add any categories that are missing using the input at the bottom
-5. Export to PDF when your budget is set
-
-## Planner Layout
-![A screenshot of the planner](example.png "Example Budget")   
-
-## Privacy
-
-This tool runs entirely in your browser. No data is sent to any server. Nothing is stored. Closing the tab clears everything.
-
-## Built with
-
-HTML · CSS · Vanilla JavaScript
-
----
-
-*Built by [@aOdoom](https://github.com/aodoom)*
+Everything runs in the visitor's browser; nothing they type is sent anywhere.
