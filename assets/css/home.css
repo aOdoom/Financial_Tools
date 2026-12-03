@@ -1,0 +1,87 @@
+/* home.css — homepage only (loads after site.css) */
+
+main.home { max-width: 980px; padding-top: 4rem; padding-bottom: 5rem; }
+
+.hero { text-align: center; margin-bottom: 2.5rem; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.6rem;
+  color: var(--accent);
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+.hero p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 auto; }
+
+/* ---------- Tool switcher pills ---------- */
+.pill-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 2.5rem 0; }
+.pill {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.pill:not(.active):hover { border-color: var(--accent2); color: var(--accent2); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pill .ic { font-size: 15px; }
+
+/* ---------- Preview card ---------- */
+.preview-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 2.2rem; display: flex; align-items: center; gap: 2rem;
+  box-shadow: 0 8px 28px rgba(22, 50, 92, 0.08);
+  margin-bottom: 3rem;
+}
+.preview-card .thumb {
+  width: 180px; height: 130px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(135deg, #DCE8FF, var(--bg));
+  display: flex; align-items: center; justify-content: center; font-size: 42px;
+}
+.preview-card .body { flex: 1; min-width: 0; }
+.preview-card .badge {
+  display: inline-block;
+  background: var(--accent2-pale); color: var(--accent2);
+  font-size: 12px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.preview-card h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); margin-bottom: 6px; }
+.preview-card p { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin-bottom: 16px; max-width: 440px; }
+.open-btn {
+  display: inline-block; background: var(--accent2); color: #fff; text-decoration: none;
+  font-weight: 600; font-size: 14.5px; padding: 11px 26px; border-radius: 999px;
+}
+.open-btn:hover { background: #2560D6; }
+
+/* ---------- All tools grid ---------- */
+.section-label { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
+
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.tool-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.3rem 1.4rem; display: flex; gap: 14px; align-items: flex-start;
+  color: inherit; text-decoration: none;
+  box-shadow: 0 2px 10px rgba(22, 50, 92, 0.04); transition: box-shadow 0.15s, border-color 0.15s;
+}
+.tool-card:hover { box-shadow: 0 6px 20px rgba(22, 50, 92, 0.1); border-color: #DCCFB4; }
+.tool-card .ic-wrap {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--accent2-pale);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.tool-card h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); margin-bottom: 3px; }
+.tool-card p { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.add-card {
+  border: 1.5px dashed var(--border); border-radius: 16px; padding: 1.3rem 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 13.5px; font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  main.home { padding-top: 2.5rem; }
+  .hero h1 { font-size: 2rem; }
+  .tool-grid { grid-template-columns: minmax(0, 1fr); }
+  .preview-card { flex-direction: column; text-align: center; padding: 1.6rem; gap: 1.2rem; }
+  .preview-card p { margin-left: auto; margin-right: auto; }
+}
