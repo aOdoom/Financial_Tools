@@ -23,10 +23,11 @@
   <div class="income-row">
     <label for="income">Monthly income</label>
     <span class="income-prefix" aria-hidden="true">$</span>
-    <input type="number" id="income" value="4500" min="0" step="50" inputmode="decimal" />
+    <input type="number" id="income" min="0" max="100000000" value="4500" step="any" data-step="50" inputmode="decimal" />
   </div>
 
-  <div class="summary">
+  <p class="sr-only" id="budgetStatus" role="status" aria-live="polite"></p>
+    <div class="summary">
     <div class="metric"><div class="mlabel">Income</div><div class="mval" id="sIncome">$0</div></div>
     <div class="metric"><div class="mlabel">Allocated</div><div class="mval" id="sAlloc">$0</div></div>
     <div class="metric"><div class="mlabel">Remaining</div><div class="mval pos" id="sRemain">$0</div></div>

@@ -35,16 +35,16 @@
       </div>
 
       <div class="grid2" id="priceDirectRow">
-        <div class="field"><label for="homePrice">Home price</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="homePrice" value="420000" step="5000" /></div></div>
+        <div class="field"><label for="homePrice">Home price</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="homePrice" min="0" max="100000000" value="420000" step="any" data-step="5000" /></div></div>
       </div>
 
       <div class="grid2" id="priceIncomeRow" style="display:none;">
-        <div class="field"><label for="otherDebtMonthly">Other monthly debt</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="otherDebtMonthly" value="0" step="25" /></div></div>
+        <div class="field"><label for="otherDebtMonthly">Other monthly debt</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="otherDebtMonthly" min="0" max="1000000" value="0" step="any" data-step="25" /></div></div>
       </div>
       <p class="footnote" id="affordabilityNote" style="display:none;"></p>
 
       <div class="grid2 stack-sm" style="margin-bottom:10px;">
-        <div class="field" id="incomeField"><label for="grossIncome">Annual household income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="grossIncome" value="100000" step="1000" /></div></div>
+        <div class="field" id="incomeField"><label for="grossIncome">Annual household income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="grossIncome" min="0" max="100000000" value="100000" step="any" data-step="1000" /></div></div>
         <div class="field"><label for="filingStatus">Filing status</label>
           <select id="filingStatus">
             <option value="single">Single</option>
@@ -55,8 +55,8 @@
       <p class="footnote" id="taxInputsNote">Filing status sets how much profit is tax-free if you sell the home ($250K single, $500K married).</p>
 
       <div class="grid3" style="margin-top:14px;">
-        <div class="field"><label for="downPct">Down payment</label><div class="unit-wrap"><input type="number" id="downPct" value="20" step="1" /><span class="unit-suffix">%</span></div></div>
-        <div class="field"><label for="mortgageRate">Mortgage rate</label><div class="unit-wrap"><input type="number" id="mortgageRate" value="6.4" step="0.1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="downPct">Down payment</label><div class="unit-wrap"><input type="number" id="downPct" min="0" max="100" value="20" step="any" data-step="1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="mortgageRate">Mortgage rate</label><div class="unit-wrap"><input type="number" id="mortgageRate" min="0" max="30" value="6.4" step="any" data-step="0.1" /><span class="unit-suffix">%</span></div></div>
         <div class="field"><label for="mortgageTerm">Mortgage term</label>
           <select id="mortgageTerm">
             <option value="30">30 years</option>
@@ -79,17 +79,17 @@
           </select>
         </div>
         <div class="grid3">
-          <div class="field"><label for="propertyTaxRate">Property tax</label><div class="unit-wrap"><input type="number" id="propertyTaxRate" value="1.1" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field"><label for="propertyTaxRate">Property tax</label><div class="unit-wrap"><input type="number" id="propertyTaxRate" min="0" max="10" value="1.1" step="any" data-step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
 
-          <div class="field" id="insurancePctField"><label for="insuranceRate">Homeowners insurance</label><div class="unit-wrap"><input type="number" id="insuranceRate" value="0.45" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
-          <div class="field" id="insuranceDollarField" style="display:none;"><label for="insuranceDollarMonthly">Homeowners insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="insuranceDollarMonthly" value="150" step="10" /><span class="unit-suffix">/mo</span></div></div>
+          <div class="field" id="insurancePctField"><label for="insuranceRate">Homeowners insurance</label><div class="unit-wrap"><input type="number" id="insuranceRate" min="0" max="10" value="0.45" step="any" data-step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field" id="insuranceDollarField" style="display:none;"><label for="insuranceDollarMonthly">Homeowners insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="insuranceDollarMonthly" min="0" max="100000" value="150" step="any" data-step="10" /><span class="unit-suffix">/mo</span></div></div>
 
-          <div class="field" id="maintenancePctField"><label for="maintenanceRate" id="maintenanceRateLabel">Maintenance</label><div class="unit-wrap"><input type="number" id="maintenanceRate" value="1.0" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
-          <div class="field" id="maintenanceDollarField" style="display:none;"><label for="maintenanceDollarMonthly" id="maintenanceDollarLabel">Maintenance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="maintenanceDollarMonthly" value="350" step="10" /><span class="unit-suffix">/mo</span></div></div>
+          <div class="field" id="maintenancePctField"><label for="maintenanceRate" id="maintenanceRateLabel">Maintenance</label><div class="unit-wrap"><input type="number" id="maintenanceRate" min="0" max="20" value="1.0" step="any" data-step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field" id="maintenanceDollarField" style="display:none;"><label for="maintenanceDollarMonthly" id="maintenanceDollarLabel">Maintenance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="maintenanceDollarMonthly" min="0" max="100000" value="350" step="any" data-step="10" /><span class="unit-suffix">/mo</span></div></div>
 
-          <div class="field"><label for="hoaMonthly">HOA</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="hoaMonthly" value="0" step="10" /></div></div>
-          <div class="field"><label for="closingCostPct">Closing costs</label><div class="unit-wrap"><input type="number" id="closingCostPct" value="3" step="0.5" /><span class="unit-suffix">%</span></div></div>
-          <div class="field"><label for="pmiRate">PMI (if &lt;20% down)&nbsp;<span class="info" data-tip="Insurance that protects your lender, not you. It's only charged with less than 20% down, and it stops once you own 20% of the home."></span></label><div class="unit-wrap"><input type="number" id="pmiRate" value="0.5" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+          <div class="field"><label for="hoaMonthly">HOA</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="hoaMonthly" min="0" max="100000" value="0" step="any" data-step="10" /></div></div>
+          <div class="field"><label for="closingCostPct">Closing costs</label><div class="unit-wrap"><input type="number" id="closingCostPct" min="0" max="20" value="3" step="any" data-step="0.5" /><span class="unit-suffix">%</span></div></div>
+          <div class="field"><label for="pmiRate">PMI (if &lt;20% down)&nbsp;<span class="info" data-tip="Insurance that protects your lender, not you. It's only charged with less than 20% down, and it stops once you own 20% of the home."></span></label><div class="unit-wrap"><input type="number" id="pmiRate" min="0" max="5" value="0.5" step="any" data-step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
 
           <div class="field span-2"><label for="itemize">Interest deduction&nbsp;<span class="info" data-tip="Leave this on “Not itemizing” unless you itemize your taxes. Most people take the standard deduction instead ($16,100 single / $32,200 married, 2026)."></span></label>
             <select id="itemize">
@@ -108,10 +108,10 @@
         </select>
       </div>
       <div class="grid3" id="rentHouseFields" style="display:none; margin-top:10px;">
-        <div class="field"><label for="rentalIncomeMonthly">Rental income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentalIncomeMonthly" value="800" step="25" /></div></div>
-        <div class="field"><label for="vacancyRate">Vacancy rate&nbsp;<span class="info" data-tip="The share of the year the rented space sits empty between tenants."></span></label><div class="unit-wrap"><input type="number" id="vacancyRate" value="8" step="1" /><span class="unit-suffix">%</span></div></div>
-        <div class="field"><label for="rentalMaintenanceRate">Total home maintenance (while renting)</label><div class="unit-wrap"><input type="number" id="rentalMaintenanceRate" value="1.3" step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
-        <div class="field"><label for="rentalDurationYears">Rent out for (years)</label><input type="number" id="rentalDurationYears" value="10" step="1" min="1" /></div>
+        <div class="field"><label for="rentalIncomeMonthly">Rental income</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentalIncomeMonthly" min="0" max="1000000" value="800" step="any" data-step="25" /></div></div>
+        <div class="field"><label for="vacancyRate">Vacancy rate&nbsp;<span class="info" data-tip="The share of the year the rented space sits empty between tenants."></span></label><div class="unit-wrap"><input type="number" id="vacancyRate" min="0" max="100" value="8" step="any" data-step="1" /><span class="unit-suffix">%</span></div></div>
+        <div class="field"><label for="rentalMaintenanceRate">Total home maintenance (while renting)</label><div class="unit-wrap"><input type="number" id="rentalMaintenanceRate" min="0" max="20" value="1.3" step="any" data-step="0.05" /><span class="unit-suffix">%/yr</span></div></div>
+        <div class="field"><label for="rentalDurationYears">Rent out for (years)</label><input type="number" id="rentalDurationYears" min="0" max="50" value="10" step="any" data-step="1" /></div>
       </div>
       <p class="footnote" id="rentalTaxNote" style="display:none;"></p>
     </div>
@@ -127,9 +127,9 @@
         </select>
       </div>
       <div class="grid2">
-        <div class="field" id="rentRatioField"><label for="priceToRentRatio">Price-to-rent ratio&nbsp;<span class="info" data-tip="Home price ÷ one year of rent. Under 15 usually favors buying; over 20 usually favors renting."></span></label><input type="number" id="priceToRentRatio" value="18" step="0.5" /></div>
-        <div class="field" id="rentDirectField" style="display:none;"><label for="startRent">Monthly rent</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="startRent" value="1900" step="25" /></div></div>
-        <div class="field"><label for="rentersInsurance">Renters insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentersInsurance" value="15" step="5" /></div></div>
+        <div class="field" id="rentRatioField"><label for="priceToRentRatio">Price-to-rent ratio&nbsp;<span class="info" data-tip="Home price ÷ one year of rent. Under 15 usually favors buying; over 20 usually favors renting."></span></label><input type="number" id="priceToRentRatio" min="1" max="100" value="18" step="any" data-step="0.5" /></div>
+        <div class="field" id="rentDirectField" style="display:none;"><label for="startRent">Monthly rent</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="startRent" min="0" max="1000000" value="1900" step="any" data-step="25" /></div></div>
+        <div class="field"><label for="rentersInsurance">Renters insurance</label><div class="unit-wrap"><span class="unit-prefix">$</span><input type="number" id="rentersInsurance" min="0" max="10000" value="15" step="any" data-step="5" /></div></div>
       </div>
       <p class="footnote" id="rentEstimateNote"></p>
 
@@ -154,6 +154,7 @@
   <!-- RESULTS -->
   <div class="card">
     <h2>At your selected horizon</h2>
+    <p class="sr-only" id="rvbStatus" role="status" aria-live="polite"></p>
     <div class="headline-row">
       <div class="headline headline-buy"><div class="big" id="buyNetWorth">—</div><div class="lbl">Buying: home equity (unrealized, while you hold it)</div></div>
       <div class="headline headline-rent"><div class="big" id="rentNetWorth">—</div><div class="lbl">Renting: invested difference</div></div>
@@ -164,8 +165,8 @@
     <p class="section-label-sm">If both were sold / liquidated at the horizon instead</p>
     <div class="headline-row">
       <div class="inputs-grid-combined">
-        <div class="field"><label for="sellingCostPct">Home selling cost %</label><input type="number" id="sellingCostPct" value="6" step="0.5" /></div>
-        <div class="field"><label for="capitalGainsRate">Capital gains rate %&nbsp;<span class="info" data-tip="Tax on your profit when you sell. On a home, the first $250K of profit ($500K if married) is tax-free, so most sellers owe nothing."></span></label><input type="number" id="capitalGainsRate" value="15" step="1" /></div>
+        <div class="field"><label for="sellingCostPct"><span>Home selling cost %</span></label><input type="number" id="sellingCostPct" min="0" max="20" value="6" step="any" data-step="0.5" /></div>
+        <div class="field"><label for="capitalGainsRate"><span>Capital gains rate %&nbsp;<span class="info" data-tip="Tax on your profit when you sell. If you've owned and lived in the home at least 2 years, the first $250K of profit ($500K if married) is tax-free, so most sellers owe nothing."></span></span></label><input type="number" id="capitalGainsRate" min="0" max="50" value="15" step="any" data-step="1" /></div>
       </div>
 
       <div class="values-stack">
@@ -181,6 +182,7 @@
 
       <div class="headline headline-winner"><div class="big" id="ifSoldGap">—</div><div class="lbl" id="ifSoldLbl">difference</div></div>
     </div>
+    <p class="footnote" id="shortHoldNote" style="display:none;">Sold within 2 years, so the home-sale exclusion doesn't apply — the whole gain (after selling costs) is taxed.</p>
 
   </div>
 
@@ -189,7 +191,7 @@
     <h2>Money you never get back</h2>
     <p class="sub">Every dollar spent either becomes part of your net worth, or it's gone for good — this splits the two apart, for both sides.</p>
     <div class="headline-row">
-      <div class="headline headline-buy"><div class="big" id="buyUnrecoverable">—</div><div class="lbl">Buying: spent and gone forever</div></div>
+      <div class="headline headline-buy"><div class="big" id="buyUnrecoverable">—</div><div class="lbl" id="buyUnrecoverableLbl">Buying: spent and gone forever</div></div>
       <div class="headline headline-rent"><div class="big" id="rentUnrecoverable">—</div><div class="lbl">Renting: spent and gone forever (100% of rent)</div></div>
     </div>
 
@@ -219,7 +221,7 @@
     <h2>Assumptions &amp; what's not included</h2>
     <ul>
       <li>Nominal dollars throughout — no inflation adjustment. Both sides grow in the same terms, so it doesn't change who wins, only how to read the absolute size of the numbers.</li>
-      <li>Capital gains tax only applies above the $250K (single) / $500K (MFJ) Section 121 exclusion — most sellers owe $0. A possible 3.8% surtax above $200K/$250K MAGI isn't modeled.</li>
+      <li>Capital gains tax only applies above the $250K (single) / $500K (MFJ) Section 121 exclusion, which requires owning and living in the home at least 2 years — so a 1-year horizon gets no exclusion. Selling costs reduce the taxable gain. Most longer-term sellers owe $0. A possible 3.8% surtax above $200K/$250K MAGI isn't modeled.</li>
       <li>If you hold the home until death and pass it to heirs instead of selling, step-up basis (IRC §1014) erases the gain and tax entirely — the top row's equity figure is the real number in that case, not the "if sold" row.</li>
       <li>The "if sold" row taxes the renter's portfolio too, at the same capital gains rate — but with no $250K/$500K exclusion, since that's a primary-residence-only provision. Both sides stay untaxed in the top row (unrealized), and both get taxed in the bottom row (liquidated) — a fair comparison either way.</li>
       <li>Routine maintenance prevents the home from losing value, but it isn't equity — it doesn't build wealth the way principal payments or appreciation do.</li>
@@ -227,10 +229,9 @@
     </ul>
   </div>
 
-  <p class="disclaimer">Educational estimate only — not financial advice. Uses the standard "invest the difference" method: whichever side costs less each month, that difference is assumed invested at the return rate above.</p>
+  <p class="disclaimer">Educational estimate only — not financial advice. Uses the "invest the difference" method from the renter's side: the renter invests the down payment and closing costs, plus each month's savings when buying costs more; when renting costs more, the renter draws on those investments, and once they run out the rest comes from income (shown in a note). The buyer's figure is home equity only.</p>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/rent-vs-buy.js"></script>
 </body>

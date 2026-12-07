@@ -24,18 +24,18 @@
     <div class="card">
       <h2>Your savings</h2>
       <div class="row2">
-        <div><label for="bal">Current balance</label><div class="f"><span>$</span><input id="bal" type="number" min="0" step="100" value="10000"></div></div>
-        <div><label for="mc">Monthly contribution</label><div class="f"><span>$</span><input id="mc" type="number" min="0" step="25" value="300"></div></div>
+        <div><label for="bal">Current balance</label><div class="f"><span>$</span><input id="bal" min="0" max="100000000" type="number" step="any" data-step="100" value="10000"></div></div>
+        <div><label for="mc">Monthly contribution</label><div class="f"><span>$</span><input id="mc" min="0" max="1000000" type="number" step="any" data-step="25" value="300"></div></div>
       </div>
       <div class="row2">
-        <div><label for="cg">Yearly contribution increase&nbsp;<span class="info" data-tip="How much you raise your monthly amount each year. At 3%, $300/mo becomes $309/mo next year."></span></label><div class="f"><input id="cg" type="number" min="0" step="0.5" value="0"><span>%</span></div></div>
-        <div><label for="ret">Expected annual return&nbsp;<span class="info" data-tip="Average yearly growth of the account. It's an assumption — real returns go up and down."></span></label><div class="f"><input id="ret" type="number" min="0" step="0.5" value="6"><span>%</span></div></div>
+        <div><label for="cg">Yearly contribution increase&nbsp;<span class="info" data-tip="How much you raise your monthly amount each year. At 3%, $300/mo becomes $309/mo next year."></span></label><div class="f"><input id="cg" min="0" max="20" type="number" step="any" data-step="0.5" value="0"><span>%</span></div></div>
+        <div><label for="ret">Expected annual return&nbsp;<span class="info" data-tip="Average yearly growth of the account. It's an assumption — real returns go up and down."></span></label><div class="f"><input id="ret" min="0" max="20" type="number" step="any" data-step="0.5" value="6"><span>%</span></div></div>
       </div>
 
       <h2 class="sub-h2">College</h2>
       <div class="row2">
-        <div><label for="yrs">Years until college</label><div class="f"><input id="yrs" type="number" min="0" max="25" step="1" value="12"></div></div>
-        <div><label for="n">Years of college</label><div class="f"><input id="n" type="number" min="1" max="8" step="1" value="4"></div></div>
+        <div><label for="yrs">Years until college</label><div class="f"><input id="yrs" min="0" max="25" type="number" step="1" value="12"></div></div>
+        <div><label for="n">Years of college</label><div class="f"><input id="n" min="1" max="8" type="number" step="1" value="4"></div></div>
       </div>
       <p class="status-caption" id="yrsNote" style="display:none;"></p>
 
@@ -47,14 +47,14 @@
         <button type="button" class="preset-btn" data-cost="62000">Private<br><span>~$62k/yr</span></button>
       </div>
       <label for="cost">Annual cost today (tuition, room, board)</label>
-      <div class="f"><span>$</span><input id="cost" type="number" min="0" step="1000" value="28000"></div>
+      <div class="f"><span>$</span><input id="cost" min="0" max="1000000" type="number" step="any" data-step="1000" value="28000"></div>
 
       <div class="row2">
-        <div><label for="infl">College cost inflation&nbsp;<span class="info" data-tip="How fast college prices rise each year, starting from today's cost."></span></label><div class="f"><input id="infl" type="number" min="0" step="0.5" value="4"><span>%</span></div></div>
-        <div><label for="coverU">Undergrad: share to fund&nbsp;<span class="info" data-tip="How much of the undergrad cost you want this account to cover. The rest could come from aid, savings, or loans."></span></label><div class="f"><input id="coverU" type="number" min="1" max="100" step="5" value="100"><span>%</span></div></div>
+        <div><label for="infl">College cost inflation&nbsp;<span class="info" data-tip="How fast college prices rise each year, starting from today's cost."></span></label><div class="f"><input id="infl" min="0" max="15" type="number" step="any" data-step="0.5" value="4"><span>%</span></div></div>
+        <div><label for="coverU">Undergrad: share to fund&nbsp;<span class="info" data-tip="How much of the undergrad cost you want this account to cover. The rest could come from aid, savings, or loans."></span></label><div class="f"><input id="coverU" min="0" max="100" type="number" step="any" data-step="5" value="100"><span>%</span></div></div>
       </div>
 
-      <button type="button" class="advanced-toggle" id="gradToggle" aria-expanded="false" aria-controls="gfields">Graduate / professional school <span id="gradArrow" aria-hidden="true">▸</span></button>
+      <button type="button" class="advanced-toggle" id="gradToggle" aria-expanded="false" aria-controls="gfields">Graduate / professional school <span class="toggle-state" id="gradState">(not included)</span> <span id="gradArrow" aria-hidden="true">▸</span></button>
       <div id="gfields" style="display:none;">
         <label for="gprog">Program</label>
         <select id="gprog">
@@ -63,16 +63,16 @@
           <option value="3,70000">Law school (JD)</option>
           <option value="4,65000">Medical school (MD)</option>
           <option value="4,70000">Dental school</option>
-          <option value="2,30000" selected>Custom program</option>
+          <option value="custom" selected>Custom program</option>
         </select>
         <div class="row2">
-          <div><label for="gy">Years of program</label><div class="f"><input id="gy" type="number" min="1" max="8" step="1" value="2"></div></div>
-          <div><label for="gap">Years between degrees&nbsp;<span class="info" data-tip="Gap years between undergrad and grad school. No tuition is due, but the account keeps growing."></span></label><div class="f"><input id="gap" type="number" min="0" max="15" step="1" value="0"></div></div>
+          <div><label for="gy">Years of program</label><div class="f"><input id="gy" min="1" max="8" type="number" step="1" value="2"></div></div>
+          <div><label for="gap">Years between degrees&nbsp;<span class="info" data-tip="Gap years between undergrad and grad school. No tuition is due, but the account keeps growing."></span></label><div class="f"><input id="gap" min="0" max="15" type="number" step="1" value="0"></div></div>
         </div>
         <label for="gcost">Annual cost today</label>
-        <div class="f"><span>$</span><input id="gcost" type="number" min="0" step="1000" value="30000"></div>
+        <div class="f"><span>$</span><input id="gcost" min="0" max="1000000" type="number" step="any" data-step="1000" value="30000"></div>
         <label for="coverG">Grad school: share to fund&nbsp;<span class="info" data-tip="How much of grad school you want this account to cover."></span></label>
-        <div class="f"><input id="coverG" type="number" min="1" max="100" step="5" value="100"><span>%</span></div>
+        <div class="f"><input id="coverG" min="0" max="100" type="number" step="any" data-step="5" value="100"><span>%</span></div>
       </div>
     </div>
 
@@ -82,6 +82,7 @@
           <div class="big" id="pct">–</div>
           <div class="msg" id="msg"></div>
         </div>
+        <p class="sr-only" id="c529Status" role="status" aria-live="polite"></p>
         <div class="bar"><i id="barfill" style="width:0"></i></div>
         <div class="barlbl" id="barlbl"></div>
 
@@ -113,7 +114,7 @@
         <div class="live-slider-row">
           <label for="mcLive">Try a different monthly contribution</label>
           <div class="live-slider-wrap">
-            <input type="range" id="mcLive" min="0" max="2000" step="25" value="300">
+            <input type="range" id="mcLive" min="0" max="2000" step="any" value="300">
             <span id="mcLiveVal">$300/mo</span>
           </div>
         </div>
