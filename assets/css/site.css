@@ -1,0 +1,199 @@
+/* =========================================================================
+   site.css — shared by every page
+   Design tokens, base layout, page header, cards, info tooltips, print.
+   Page-specific styles live in their own file next to this one.
+   ========================================================================= */
+
+:root {
+  /* Cream & Navy */
+  --bg:           #F7E9D7;
+  --surface:      #FBF2E3;
+  --card:         #F0E2C9;
+  --border:       #EADFC9;
+  --accent:       #16325C;   /* navy  */
+  --accent2:      #2F6FED;   /* blue  */
+  --accent2-pale: #E8F0FE;
+  --text:         #2B2420;
+  --muted:        #6B6358;
+
+  /* Status colors */
+  --good:   #1A7F4B;
+  --amber:  #B7791F;
+  --gold:   #C9A227;
+  --danger: #A14B35;
+  /* Darker versions for TEXT — the base gold/amber are for bars and lines only
+     (gold text on cards measured 1.89:1, amber labels 3.28:1; WCAG needs 3:1 large / 4.5:1 small) */
+  --gold-text:  #7D610B;   /* 4.6:1 on cards, 5.3:1 on surfaces — passes even when not "large" */
+  --amber-text: #8E5B14;   /* 5.2:1 on surfaces */
+  --accent2-text: #2459C9;  /* blue for small text: 4.5:1+ on every background, incl. blue tints */
+
+  --radius: 12px;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.4;
+}
+
+/* Very subtle paper texture, behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+main.narrow { max-width: 680px; }
+
+a { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+/* ---------- Back link ---------- */
+nav.crumb { text-align: center; margin-bottom: 1.5rem; font-size: 13px; }
+nav.crumb a { text-decoration: none; }
+nav.crumb a:hover { text-decoration: underline; }
+
+/* ---------- Page header (identical on every tool page) ---------- */
+header.page-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+header.page-header h1,
+header.page-header p { max-width: 640px; }
+header.page-header h1 {
+  font-family: var(--font-display);
+  font-variant-numeric: normal;
+  word-spacing: normal;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+header.page-header p {
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.card .sub { color: var(--muted); font-size: 13px; font-weight: 300; margin-bottom: 14px; }
+
+.footnote { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 300; line-height: 1.5; }
+.disclaimer { font-size: 11px; color: var(--muted); text-align: center; font-weight: 300; margin-top: 1.5rem; line-height: 1.5; }
+
+.assumptions-summary ul { margin-top: 8px; padding-left: 18px; }
+.assumptions-summary li {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 6px;
+  font-weight: 300;
+}
+.assumptions-summary li:last-child { margin-bottom: 0; }
+
+/* ---------- Info icon + tooltip ----------
+   Markup:  Label text&nbsp;<span class="info" data-tip="Explanation"></span>
+   site.js builds the icon and popup, positions it inside the screen,
+   and makes it work with mouse, keyboard, and touch. */
+.info-anchor { white-space: nowrap; }
+.info {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 3px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.info-icon { width: 14px; height: 14px; display: block; }
+.info-icon .ic  { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.info-icon .dot { fill: var(--muted); }
+.info:hover .info-icon .ic, .info.is-open .info-icon .ic { stroke: var(--accent2); }
+.info:hover .info-icon .dot, .info.is-open .info-icon .dot { fill: var(--accent2); }
+
+.info-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 24px));
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+  cursor: text;
+}
+/* Invisible bridge across the gap, so moving the pointer from the icon onto the popup keeps it open */
+.info-tip::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
+.info-tip.below::after { top: auto; bottom: 100%; }
+.info-tip.below { bottom: auto; top: calc(100% + 8px); }
+.info.is-open .info-tip { display: block; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  main { padding: 1.75rem 1rem 3rem; }
+  header.page-header h1 { font-size: 1.6rem; }
+  .card { padding: 1rem 1.05rem; }
+}
+
+/* Free-form number fields (step="any" + data-step): the browser's spinner would step them by 1, so it's
+   hidden; ArrowUp/ArrowDown step by data-step instead (site.js). */
+input[type=number][data-step] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number][data-step]::-webkit-inner-spin-button,
+input[type=number][data-step]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- Print / save as PDF ---------- */
+/* Visually hidden but read by screen readers (status announcements) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media print {
+  body { background: #fff; }
+  body::before { display: none; }
+  main { max-width: none; padding: 0; }
+  nav.crumb, .no-print, .info, button, input[type=range] { display: none !important; }
+  .card { break-inside: avoid; border-color: #ccc; }
+  li { break-inside: avoid; }
+}
