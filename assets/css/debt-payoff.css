@@ -1,0 +1,272 @@
+/* Debt payoff planner — page styles. Tokens, header, cards, tooltips and print basics come from site.css.
+   Patterns borrowed from the other pages: Budget Planner rows/dots/income field/totals, homepage pills,
+   feature card and blue pill button, Rent vs. Buy's text toggles. */
+main { --cols: minmax(0, 1.5fr) 136px 126px 96px 132px 54px; }   /* type column fits "Personal loan" even in fallback fonts */
+section { margin-bottom: 1.25rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.section-head h2 { font-family: var(--font-display); font-size: 1.15rem; color: var(--text); }
+.card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin: 1.4rem 0 4px; }
+label, .label { display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 4px; font-weight: 500; line-height: 1.3; }
+input[type=number], input[type=text] { font: inherit; color: var(--text); min-width: 0; font-variant-numeric: tabular-nums; }
+select { font: inherit; color: var(--text); }
+
+/* ---------- debts: Budget Planner-style rows ---------- */
+.debt-cols { display: grid; grid-template-columns: var(--cols); gap: 10px; padding: 0 14px 6px 31px; font-size: 11px; color: var(--muted); }
+.debt-cols span:nth-child(n+3) { text-align: right; padding-right: 8px; }
+.debt-list { display: flex; flex-direction: column; gap: 6px; }
+.debt { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px 7px 14px; }
+.debt-main { display: grid; grid-template-columns: var(--cols); gap: 10px; align-items: center; }
+.debt-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--swatch, var(--accent)); }
+.name-input { width: 100%; border: 0; border-bottom: 1px dashed transparent; background: transparent; font-size: 14px; font-weight: 500; padding: 4px 0; outline: none; }
+.name-input:hover { border-bottom-color: var(--border); }
+.name-input:focus { border-bottom-color: var(--accent); }
+.type-select { width: 100%; appearance: none; -webkit-appearance: none; border: 1px solid transparent; border-radius: 999px; background: var(--card); font-size: 12px; padding: 5px 22px 5px 11px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 9px) 52%; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+.type-select:hover { border-color: var(--border); }
+.type-select:focus { outline: none; border-color: var(--accent); }
+.amt-field label { display: none; }
+.debt:not(:first-child) .pay-info { display: none; }   /* on phones, the (i) shows on the first row only */
+.amt { display: flex; align-items: center; gap: 2px; background: var(--card); border: 1px solid var(--border); border-radius: 7px; padding: 0 8px; }
+.amt:focus-within { border-color: var(--accent); }
+.amt span { color: var(--muted); font-size: 12.5px; }
+.amt input { width: 100%; border: 0; background: transparent; font-size: 13.5px; padding: 6px 0; text-align: right; outline: none; }
+/* estimated payments look provisional until you type your own */
+
+
+
+.row-actions { display: flex; justify-content: flex-end; gap: 2px; }
+.icon-btn { background: none; border: 0; color: var(--muted); font-size: 17px; line-height: 1; width: 26px; height: 26px; cursor: pointer; border-radius: 6px; }
+.icon-btn:hover { background: var(--card); color: var(--text); }
+.remove-btn:hover { color: var(--danger); }
+.more-btn[aria-expanded="true"] { background: var(--card); color: var(--accent); }
+.toggle-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.toggle-btn:hover { text-decoration: underline; }
+.debt-more { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 10px 18px; align-items: start; margin: 8px 0 4px 17px; padding-top: 10px; border-top: 1px solid var(--border); }
+.pay-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.pay-note .toggle-btn { display: inline-block; margin-top: 4px; }
+.debt [hidden] { display: none !important; }   /* a display rule must never override "hidden" (it kept "Use the suggested payment" showing) */
+.debt-more[hidden] { display: none; }
+.debt-more select { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 13px; }
+.debt-more select:focus { outline: none; border-color: var(--accent); }
+.debt-more .amt input { text-align: left; }
+.debt-more .wide { grid-column: 1 / -1; justify-self: start; }
+.warn { color: var(--danger); font-size: 11.5px; margin: 6px 0 0 17px; }
+.add-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.add-btn { padding: 9px 18px; font-family: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.add-btn:hover { opacity: .9; }
+.add-btn:disabled { opacity: .45; cursor: default; }
+
+/* ---------- plan: Budget Planner income field + homepage pills ---------- */
+.plan { margin-top: 1.75rem; }
+.extra-row { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; }
+.extra-row:focus-within { border-color: var(--accent); }
+.extra-row label { font-size: 12.5px; color: var(--muted); white-space: nowrap; margin: 0; }
+.extra-prefix { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--accent); }
+.extra-row input { flex: 1; width: 100%; border: 0; background: transparent; outline: none; font-family: var(--font-display); font-size: 19px; font-weight: 500; }
+#budgetNote { margin-top: 6px; }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 16px 36px; align-items: center; }
+.order-block { margin-top: 16px; }
+.order-block .label { margin-bottom: 6px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; }
+.pill:not([aria-pressed="true"]):hover { border-color: var(--accent2); color: var(--accent2-text); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* first-payment dial: months on the outer ring, years on the inner ring */
+.start-field { display: flex; flex-direction: column; align-items: center; }
+.start-field .label { align-self: stretch; text-align: center; }
+.dial { width: 184px; }
+.dial svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(22, 50, 92, 0.20)) drop-shadow(0 2px 3px rgba(22, 50, 92, 0.12)); overflow: visible; }
+.dial .light, .dial .groove, .dial .hub, .dial .plate { pointer-events: none; }
+/* Only the ring segments take touches: a swipe that starts on the hub or the corners scrolls the page. */
+.dial svg { pointer-events: none; }
+.dial .seg { pointer-events: visiblePainted; }
+.dial .spin { transform-box: view-box; transform-origin: 100px 100px; }
+.dial .seg-t { transform-box: fill-box; transform-origin: center; }
+.dial .ring { cursor: grab; }
+.dial .ring:active { cursor: grabbing; }
+.dial .pointer { fill: var(--accent); }
+.dial .seg { fill: #F3E6CF; stroke: #E2CFAE; stroke-width: 1.2; transition: fill .2s ease; }
+.dial .seg.on { fill: var(--accent); }
+.dial .seg-t { font-family: var(--font-body); font-size: 9.5px; fill: var(--text); pointer-events: none; }
+.dial .seg-t.yr { font-size: 9px; }
+.dial .seg-t.on { fill: #fff; font-weight: 600; }
+.dial .ring-focus { fill: none; stroke: transparent; pointer-events: none; }
+.dial g[role="slider"]:focus { outline: none; }
+.dial g[role="slider"]:focus-visible .ring-focus { stroke: rgba(47, 111, 237, 0.7); }
+.dial .ctr-m { font-family: var(--font-display); font-size: 21px; font-weight: 600; fill: var(--accent); }
+.dial .ctr-y { font-family: var(--font-body); font-size: 11.5px; fill: var(--muted); }
+.dial-hint { font-size: 11px; color: var(--muted); margin-top: 4px; text-align: center; }
+#strategyNote { margin-top: 8px; }
+/* on/off switch */
+.switch { display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 0; font-size: 13.5px; color: var(--text); cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); flex-shrink: 0; transition: background .15s; }
+.switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+.switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+
+/* ---------- result: homepage feature-card treatment ---------- */
+.result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem 2.2rem; box-shadow: 0 8px 28px rgba(22, 50, 92, 0.08); margin: 1.75rem 0 1.25rem; }
+.result-kicker { font-size: 12.5px; color: var(--muted); }
+.verdict { font-family: var(--font-display); font-size: clamp(1.55rem, 4vw, 2.15rem); line-height: 1.2; color: var(--accent); margin-top: 4px; }
+.verdict.bad { color: var(--danger); }
+.verdict-sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 1.4rem; }
+.metric { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; min-width: 0; }
+.metric dt { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.metric dd { font-family: var(--font-display); font-size: clamp(1rem, 4.2vw, 1.25rem); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ways to finish sooner (information, not buttons) */
+
+
+/* ---------- supporting cards ---------- */
+.two-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+.two-up .card { margin: 0; }
+.order-list { list-style: none; counter-reset: ord; display: grid; gap: 10px; margin-top: 10px; }
+.order-list li { counter-increment: ord; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: baseline; font-size: 13.5px; }
+.order-list li::before { content: counter(ord); grid-row: 1 / span 2; font-size: 11px; font-weight: 600; color: #fff; background: var(--swatch, var(--accent)); border-radius: 50%; width: 20px; height: 20px; display: inline-grid; place-items: center; }
+.order-list li > span:first-of-type { font-weight: 500; overflow-wrap: anywhere; }
+.order-list .when { grid-column: 2; color: var(--muted); font-size: 12px; }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; padding-left: 0; }
+thead th { font-size: 11px; color: var(--muted); font-weight: 500; }
+tbody th { font-weight: 400; }
+tr.mine th, tr.mine td { font-weight: 600; color: var(--accent); }
+.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+@media (max-width: 360px) { .compare td { white-space: normal; } }   /* "Never paid off" may wrap on the narrowest phones */
+.print-meta, .print-only { display: none; }
+.chart { position: relative; width: 100%; min-height: 60px; margin-top: 8px; }
+.chart:focus { outline: none; }
+.chart:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; border-radius: 6px; }
+#balanceChart svg { touch-action: pan-y; }
+.hover-zone { cursor: crosshair; }
+.chart-tip { position: absolute; top: 4px; min-width: 176px; max-width: 250px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(22, 50, 92, 0.12); padding: 9px 11px; font-size: 12px; pointer-events: none; z-index: 2; }
+.chart-tip[hidden] { display: none; }
+.tip-title { font-weight: 600; margin-bottom: 5px; color: var(--text); }
+.tip-row { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; gap: 7px; align-items: center; margin-top: 3px; }
+.tip-row i { width: 8px; height: 8px; border-radius: 50%; }
+.tip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.tip-v { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.tip-total { grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 5px; }
+.tip-total .tip-name { color: var(--text); font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--font-body); font-size: 11px; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+/* ---------- the math ---------- */
+.math-toggle-row { display: flex; justify-content: center; margin: 1.75rem 0 1.5rem; }
+.btn-math { background: var(--accent2); color: #fff; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; padding: 11px 26px; border-radius: 999px; cursor: pointer; }
+.btn-math:hover { background: #2560D6; }
+.math .sub { margin-bottom: 4px; }
+.debt-picker { margin: 14px 0 16px; }
+.debt-picker .pill { padding: 7px 14px; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }   /* long names wrap inside the pill */
+.scrub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; }
+.scrub input[type=range] { width: 100%; accent-color: var(--accent); }
+.round-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 18px; line-height: 1; cursor: pointer; }
+.round-btn:hover { border-color: var(--accent); }
+.btn-play { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; min-width: 78px; }
+.btn-play.is-playing { background: var(--accent); color: #fff; }
+.month-label { font-family: var(--font-display); font-size: 1.2rem; color: var(--accent); margin: 1.1rem 0 .6rem; }
+
+/* month waterfall: start, + interest, − payment, = end (zoomed to the change) */
+.wf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; height: 230px; padding: 26px 8px 30px; border-bottom: 1px solid var(--border); }
+.wf-col { position: relative; height: 100%; }
+.wf-bar { position: absolute; left: 18%; right: 18%; top: 100%; height: 0; border-radius: 6px 6px 3px 3px; transition: top .45s ease, height .45s ease; }
+.wf-navy { background: var(--accent); }
+.wf-amber { background: repeating-linear-gradient(135deg, var(--amber) 0 6px, #c98a2c 6px 12px); border-radius: 6px; }
+.wf-green { background: repeating-linear-gradient(135deg, var(--good) 0 6px, #2f9a62 6px 12px); border-radius: 6px; }
+.wf-conn { position: absolute; left: 82%; width: calc(36% + 18px); top: 100%; border-top: 1.5px dashed #c8b99f; transition: top .45s ease; }
+.wf-val { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; transform: translateY(-125%); transition: top .45s ease; white-space: nowrap; }
+.wf-val-int { color: var(--amber-text); } .wf-val-pay { color: var(--good); }
+.wf-cap { position: absolute; left: 0; right: 0; bottom: -25px; text-align: center; font-size: 11.5px; color: var(--muted); }
+.wf-note { margin-top: 8px; }
+.cap-short { display: none; }
+.lg-int { background: var(--amber); } .lg-pay { background: var(--good); }
+.split { cursor: pointer; }
+/* the same month, written out */
+.equation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px 10px; align-items: start; margin-top: 1rem; }
+.eq-tile { min-width: 0; }
+.eq-tile .t { font-size: 11.5px; color: var(--muted); }
+.eq-tile .v { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; }
+.eq-tile .how { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.eq-int .v { color: var(--amber-text); } .eq-pay .v { color: var(--good); } .eq-end .v { color: var(--accent); }
+.eq-op { font-family: var(--font-display); font-size: 1.3rem; color: var(--muted); padding-top: 14px; }
+.eq-note { font-size: 13px; margin-top: 12px; color: var(--good); font-weight: 600; }
+details.all-numbers { margin-top: 1.3rem; }
+details.all-numbers summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--accent); }
+.ledger-wrap { max-height: 380px; overflow: auto; margin-top: 8px; }
+.ledger-wrap thead th { position: sticky; top: 0; background: var(--surface); }
+.ledger-table td.int { color: var(--amber-text); } .ledger-table td.pay { color: var(--good); }
+.ledger-table tr.sel td { background: var(--accent2-pale); }
+@media (max-width: 480px) {      /* phones: drop "Owed at start" (it repeats the row above), let headings wrap */
+  .ledger-table th:nth-child(2), .ledger-table td:nth-child(2) { display: none; }
+  .ledger-table { font-size: 12px; }
+  .ledger-table th, .ledger-table td { padding: 6px 4px; }
+  .ledger-table thead th { white-space: normal; }
+}
+@media (max-width: 360px) { .ledger-table td:first-child { white-space: normal; } }
+.ledger-table.tight th, .ledger-table.tight td { padding-left: 2px; padding-right: 2px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .debt-cols { display: none; }
+  .debt-main { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 6px; column-gap: 8px; }
+  .debt-name { grid-column: 1 / 3; grid-row: 1; }
+  .row-actions { grid-column: 3; grid-row: 1; }
+  .type-select { display: none; }
+  .debt-more .type-field-mobile { display: block; }
+  .amt-field { grid-row: 2; align-self: end; }
+  .amt { padding: 0 6px; }
+  .amt-field label { display: block; margin-bottom: 5px; }   /* keeps the (i)'s 24 px tap area clear of the field */
+  .two-up { grid-template-columns: minmax(0, 1fr); }
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .equation { grid-template-columns: minmax(0, 1fr); }
+  .eq-op { padding: 0; line-height: 1; }
+  .result-card { padding: 1.5rem 1.3rem; }
+}
+@media (max-width: 480px) {
+  .summary { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 12px; }
+  .metric dt { margin-bottom: 0; }
+  .debt-more { grid-template-columns: minmax(0, 1fr); margin-left: 0; }
+  .switch { align-items: flex-start; }
+  .start-field { width: 100%; }
+  .warn { margin-left: 0; }
+  .wf { gap: 6px; padding: 24px 3px 28px; height: 210px; }
+  .wf-val { font-size: 11.5px; }
+  .wf-cap { font-size: 10.5px; bottom: -22px; }
+  .cap-full { display: none; } .cap-short { display: inline; }
+  .wf-bar { left: 12%; right: 12%; }
+  .wf-conn { left: 88%; width: calc(24% + 6px); }
+  .scrub { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .btn-play { grid-column: 1 / -1; justify-self: center; }
+}
+@media (max-width: 360px) {
+  /* very narrow phones: two amounts per line so even large balances fit */
+  .debt-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .debt-name { grid-column: 1; }
+  .row-actions { grid-column: 2; }
+  .amt-field { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .wf-bar, .wf-conn, .wf-val, .dial .spin, .dial .seg-t { transition: none !important; } }
+@media print {
+  .print-meta { display: block; margin: 4px 0 0 17px; font-size: 11.5px; color: var(--muted); }
+  .print-only { display: inline; }
+  .dial-hint { display: none !important; }
+  .math-toggle-row, .add-row, .row-actions, .scrub, .btn-play, .debt-picker, .toggle-btn, .crumb, .switch .track { display: none !important; }
+  .result-card { box-shadow: none; }
+  .debt, .card, .result-card { break-inside: avoid; }
+  .ledger-wrap { max-height: none; overflow: visible; }
+  .wf-bar, .legend i, .cat-dot, .order-list li::before, .chart svg, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.type-field-mobile { display: none; }

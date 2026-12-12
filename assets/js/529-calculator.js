@@ -298,12 +298,12 @@ $("mc").addEventListener("input", () => syncSlider("typing"));
 $("printBtn").onclick = () => window.print();
 
 // Include the year-by-year table in printouts / PDFs, then put it back the way it was.
-let detailsWasOpen = false;
+let yoyOpenedForPrint = false;   // only undo what printing opened (safe if "beforeprint" fires twice)
 window.addEventListener("beforeprint", () => {
-  const d = document.querySelector("details");
-  detailsWasOpen = d.open; d.open = true;
+  const d = $("yoyDetails");
+  if (!d.open) { d.open = true; yoyOpenedForPrint = true; }
 });
-window.addEventListener("afterprint", () => { document.querySelector("details").open = detailsWasOpen; });
+window.addEventListener("afterprint", () => { if (yoyOpenedForPrint) { $("yoyDetails").open = false; yoyOpenedForPrint = false; } });
 
 let resizeTimer = null;
 window.addEventListener("resize", () => {

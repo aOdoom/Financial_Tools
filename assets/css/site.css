@@ -114,6 +114,15 @@ header.page-header p {
 .footnote { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 300; line-height: 1.5; }
 .disclaimer { font-size: 11px; color: var(--muted); text-align: center; font-weight: 300; margin-top: 1.5rem; line-height: 1.5; }
 
+/* "How this works": closed by default; opens to read (site.js opens it for printing) */
+details.how-it-works > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text); }
+details.how-it-works > summary::-webkit-details-marker { display: none; }
+details.how-it-works > summary::after { content: "\25B8"; color: var(--accent); font-size: .85em; transition: transform .2s ease; }
+details.how-it-works[open] > summary::after { transform: rotate(90deg); }
+details.how-it-works > summary:hover { color: var(--accent); }
+details.how-it-works > summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { details.how-it-works > summary::after { transition: none; } }
 .assumptions-summary ul { margin-top: 8px; padding-left: 18px; }
 .assumptions-summary li {
   font-size: 12.5px;
@@ -138,6 +147,8 @@ header.page-header p {
   border-radius: 50%;
 }
 .info-icon { width: 14px; height: 14px; display: block; }
+/* A 24×24 px touch target around the 14 px icon (WCAG 2.2, 2.5.8), without changing how it looks or the layout. */
+.info::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, calc(-50% - 1.5px)); border-radius: 50%; }   /* nudged up so it never covers the field below */
 .info-icon .ic  { fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .info-icon .dot { fill: var(--muted); }
 .info:hover .info-icon .ic, .info.is-open .info-icon .ic { stroke: var(--accent2); }

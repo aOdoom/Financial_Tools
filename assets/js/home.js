@@ -14,6 +14,10 @@
     college: {
       icon: "🎓", badge: "College savings", title: "529 Calculator", href: "529-calculator.html",
       desc: "Project your 529 balance, compare it to projected college costs, and see what closes the gap."
+    },
+    debt: {
+      icon: "📉", badge: "Paying off debt", title: "Debt Payoff Planner", href: "debt-payoff.html",
+      desc: "List what you owe and what you can spare each month, then see the month each debt is gone, and exactly how you get there."
     }
   };
 

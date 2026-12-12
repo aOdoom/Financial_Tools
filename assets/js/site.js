@@ -68,7 +68,7 @@
     };
   }
 
-  window.Site = { money: money, compactMoney: compactMoney, readNumber: readNumber, makeAnnouncer: makeAnnouncer };
+  window.Site = { money: money, compactMoney: compactMoney, readNumber: readNumber, makeAnnouncer: makeAnnouncer, initTooltips: initTooltips };
 
   // ---------- Info tooltips ----------
   const ICON =
@@ -130,11 +130,15 @@
     unit.appendChild(info);
   }
 
+  // Safe to call again after adding content: icons already set up are skipped, and the page-wide
+  // listeners are only attached once.
+  let tipSeq = 0, tipGlobalsBound = false;
   function initTooltips() {
-    document.querySelectorAll(".info[data-tip]").forEach(function (info, i) {
+    document.querySelectorAll(".info[data-tip]:not([data-tip-ready])").forEach(function (info) {
+      info.setAttribute("data-tip-ready", "");
       const tip = document.createElement("span");
       tip.className = "info-tip";
-      tip.id = "info-tip-" + i;
+      tip.id = "info-tip-" + (tipSeq++);
       tip.setAttribute("role", "tooltip");
       tip.textContent = info.getAttribute("data-tip");
 
@@ -155,6 +159,8 @@
       }
       info.setAttribute("tabindex", "0");
       info.setAttribute("role", "button");
+      // An icon outside a <label> (a column header, say) can name itself with data-label="Monthly payment".
+      if (!info.dataset.labelText && info.dataset.label) info.dataset.labelText = info.dataset.label;
       info.setAttribute("aria-label", info.dataset.labelText ? "More info: " + info.dataset.labelText : "More info");
       info.setAttribute("aria-describedby", tip.id);
       info.setAttribute("aria-expanded", "false");
@@ -186,6 +192,8 @@
       });
     });
 
+    if (tipGlobalsBound) return;
+    tipGlobalsBound = true;
     document.addEventListener("click", function () { if (pinned) close(pinned); });
     // Escape dismisses any open popup — hover-opened ones included, not just focused ones.
     document.addEventListener("keydown", function (e) {
@@ -223,15 +231,46 @@
     el.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  // One listener on the document, so fields added after the page loads step too, and no field can end up
+  // with two handlers (which made one press step twice).
+  let steppersBound = false;
   function initSteppers() {
-    document.querySelectorAll("input[type=number][data-step]").forEach(function (el) {
-      el.addEventListener("keydown", function (e) {
-        if ((e.key !== "ArrowUp" && e.key !== "ArrowDown") || e.altKey || e.ctrlKey || e.metaKey) return;
-        e.preventDefault();
-        stepField(el, e.key === "ArrowUp" ? 1 : -1);
-      });
+    if (steppersBound) return;
+    steppersBound = true;
+    document.addEventListener("keydown", function (e) {
+      const el = e.target;
+      if (!el || !el.matches || !el.matches("input[type=number][data-step]")) return;
+      if ((e.key !== "ArrowUp" && e.key !== "ArrowDown") || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      stepField(el, e.key === "ArrowUp" ? 1 : -1);
     });
   }
+
+  // Pasting a figure copied from a statement ("$1,234.56"): Chrome cleans it, but other browsers may not,
+  // which would leave the field reading as empty. Only pastes that need cleaning are handled here.
+  document.addEventListener("paste", function (e) {
+    const el = e.target;
+    if (!el || !el.matches || !el.matches("input[type=number]")) return;
+    const raw = ((e.clipboardData || window.clipboardData) && (e.clipboardData || window.clipboardData).getData("text")) || "";
+    // Take the one number in the text ("APR 19.99%", "USD 1,234.56", "$1,234.56"); text with several numbers
+    // (or none) is left to the browser. The value is kept within the field's range, as typing is on leaving the field.
+    // currency symbols and spaces go first, so a sign stays attached: "-$500" -> "-500" (then clamped to the range)
+    // A plain number pastes normally, at the cursor or over the selection (its range is enforced on leaving the field).
+    if (/^-?(\d+\.?\d*|\.\d+)$/.test(raw)) return;
+    const tokens = raw.replace(/\u2212/g, "-").replace(/[\s$\u20ac\u00a3\u00a5]/g, "").match(/-?(\d[\d,]*\.?\d*|\.\d+)/g) || [];
+    // No number, or several ("12/15/2026", "$1,234.56 due 12/15"): refuse the paste rather than guess (the browser
+    // would otherwise run the digits together or empty the field). The field keeps its value.
+    if (tokens.length !== 1) { e.preventDefault(); return; }
+    let v = parseFloat(tokens[0].replace(/,/g, ""));
+    if (!isFinite(v)) return;
+    const min = parseFloat(el.min), max = parseFloat(el.max);
+    if (isFinite(min)) v = Math.max(min, v);
+    if (isFinite(max)) v = Math.min(max, v);
+    e.preventDefault();
+    el.value = String(v);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 
   // The mouse wheel never changes a number field: Chrome steps a focused one (by 1 for step="any"
   // fields, e.g. mortgage rate 6.4 -> 7.4), which silently edits a value when someone scrolls the page
@@ -241,6 +280,14 @@
     const el = e.target;
     if (el && el.matches && el.matches("input[type=number]") && document.activeElement === el) el.blur();
   }, { passive: true, capture: true });
+
+  // Printing / save as PDF: open "How this works" so the assumptions are on paper, then restore.
+  // Only remembers what it opened itself, so a repeated "beforeprint" can't make it forget.
+  let printOpened = [];
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.how-it-works").forEach(function (d) { if (!d.open) { d.open = true; printOpened.push(d); } });
+  });
+  window.addEventListener("afterprint", function () { printOpened.forEach(function (d) { d.open = false; }); printOpened = []; });
 
   function init() { initTooltips(); initSteppers(); }
   if (document.readyState === "loading") {
