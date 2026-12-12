@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Debt Payoff Planner</title>
+<meta name="description" content="Plan how to pay off credit cards and loans, compare highest-rate-first and smallest-balance-first, and see the month-by-month math." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/debt-payoff.css" />
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="index.html">&larr; All tools</a></nav>
+  <header class="page-header">
+    <h1>Debt Payoff Planner</h1>
+    <p>List what you owe and what you can spare each month. See the month each debt is gone, and exactly how you get there.</p>
+  </header>
+
+  <section aria-labelledby="debtsTitle">
+    <div class="section-head">
+      <h2 id="debtsTitle">Your debts</h2>
+      <p class="footnote">Everything here is paid from one monthly budget.</p>
+    </div>
+    <div class="debt-cols"><span>Debt</span><span>Type</span><span>Balance</span><span>Rate</span><span>Monthly payment&nbsp;<span class="info" data-label="Monthly payment" data-tip="Enter the minimum payment due, or the amount you pay on this debt each month."></span></span><span></span></div>
+    <div id="debtList" class="debt-list"></div>
+    <div class="add-row">
+      <button type="button" id="addDebt" class="add-btn">+ Add a debt</button>
+      <span class="footnote" id="debtLimitNote"></span>
+    </div>
+  </section>
+
+  <section class="plan" aria-labelledby="planTitle">
+    <h2 id="planTitle" class="sr-only">Your plan</h2>
+    <div class="plan-grid">
+      <div class="plan-main">
+    <div class="extra-row">
+      <label for="extra">Extra each month&nbsp;<span class="info" data-tip="Money on top of your monthly payments that isn't set aside for a specific debt. It goes to one debt at a time, in the order below."></span></label>
+      <span class="extra-prefix" aria-hidden="true">$</span>
+      <input type="number" id="extra" min="0" max="1000000" step="any" data-step="25" value="250" inputmode="decimal">
+    </div>
+    <p class="footnote" id="budgetNote"></p>
+        <div class="order-block">
+        <span class="label" id="orderLabel">Pay extra toward<span class="print-only" id="orderPrint"></span></span>
+        <div class="pills" role="group" aria-labelledby="orderLabel">
+          <button type="button" class="pill seg-btn" data-strategy="avalanche" aria-pressed="true">Highest rate first</button>
+          <button type="button" class="pill seg-btn" data-strategy="snowball" aria-pressed="false">Smallest balance first</button>
+          <button type="button" class="pill seg-btn" data-strategy="even" aria-pressed="false">Split evenly</button>
+        </div>
+        </div>
+    <p class="footnote" id="strategyNote"></p>
+    <label class="switch" for="rollover">
+      <input type="checkbox" id="rollover" role="switch" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span class="switch-text">When a debt is paid off, move its payment to the next debt</span>
+      <span class="print-only" id="rolloverPrint">(on)</span>
+    </label>
+
+      </div>
+      <div class="start-field">
+        <span class="label" id="startLabel">First payment</span>
+        <div class="dial" id="startDial" role="group" aria-labelledby="startLabel"></div>
+        <p class="dial-hint">Turn the rings: months outside, years inside.</p>
+        <input type="hidden" id="startMonth" value="2027-01">
+      </div>
+    </div>
+  </section>
+
+  <section class="result-card" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" class="sr-only">Your payoff plan</h2>
+    <p class="result-kicker" id="resultKicker"></p>
+    <p class="verdict" id="verdict"></p>
+    <p class="verdict-sub" id="verdictSub"></p>
+    <dl class="summary">
+      <div class="metric"><dt id="statInterestLabel">Interest you'll pay</dt><dd id="statInterest"></dd></div>
+      <div class="metric"><dt id="statTotalLabel">Total you'll pay</dt><dd id="statTotal"></dd></div>
+      <div class="metric"><dt id="statMonthlyLabel">Paying each month</dt><dd id="statMonthly"></dd></div>
+    </dl>
+    <p class="sr-only" id="debtStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="two-up">
+    <section class="card">
+      <h2>Payoff order</h2>
+      <ol class="order-list" id="orderList"></ol>
+    </section>
+    <section class="card">
+      <h2>Compare approaches</h2>
+      <div class="tw"><table class="compare" id="compareTable"></table></div>
+      <p class="footnote" id="compareNote"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Balances over time</h2>
+    <div id="balanceChart" class="chart" tabindex="0" aria-label="Balances over time, month by month"></div>
+    <div class="legend" id="balanceLegend"></div>
+  </section>
+
+  <div class="math-toggle-row">
+    <button type="button" id="mathToggle" class="btn-math" aria-expanded="false" aria-controls="mathPanel">Show me the math</button>
+  </div>
+
+  <section class="card math" id="mathPanel" hidden aria-labelledby="mathTitle">
+    <h2 id="mathTitle">The math, month by month</h2>
+    <p class="sub">Each month, interest is added to what you owe, then your payment comes off. Pick a debt and move through the months.</p>
+
+    <div class="pills debt-picker" id="mathDebts" role="group" aria-label="Debt to show"></div>
+
+    <div class="scrub">
+      <button type="button" class="round-btn" id="prevMonth" aria-label="Previous month">&#8249;</button>
+      <input type="range" id="monthSlider" min="1" max="1" step="1" value="1" aria-label="Month">
+      <button type="button" class="round-btn" id="nextMonth" aria-label="Next month">&#8250;</button>
+      <button type="button" class="btn-play" id="playBtn" aria-label="Play through the months">Play</button>
+    </div>
+    <p class="month-label" id="monthLabel"></p>
+
+    <div class="ledger" id="ledger">
+      <div class="wf" id="waterfall" aria-hidden="true">
+        <div class="wf-col"><div class="wf-conn" id="wfC1"></div><div class="wf-bar wf-navy" id="wfB1"></div><span class="wf-val" id="wfV1"></span><span class="wf-cap"><span class="cap-full">Owed at the start</span><span class="cap-short">Start</span></span></div>
+        <div class="wf-col"><div class="wf-conn" id="wfC2"></div><div class="wf-bar wf-amber" id="wfB2"></div><span class="wf-val wf-val-int" id="wfV2"></span><span class="wf-cap"><span class="cap-full">+ Interest</span><span class="cap-short">+ Interest</span></span></div>
+        <div class="wf-col"><div class="wf-conn" id="wfC3"></div><div class="wf-bar wf-green" id="wfB3"></div><span class="wf-val wf-val-pay" id="wfV3"></span><span class="wf-cap"><span class="cap-full">− Payment</span><span class="cap-short">− Payment</span></span></div>
+        <div class="wf-col"><div class="wf-bar wf-navy" id="wfB4"></div><span class="wf-val" id="wfV4"></span><span class="wf-cap"><span class="cap-full">= Owed at the end</span><span class="cap-short">= End</span></span></div>
+      </div>
+      <p class="footnote wf-note" id="wfNote"></p>
+      <div class="equation" id="equation"></div>
+      <p class="eq-note" id="eqNote"></p>
+    </div>
+
+    <h3>Where each payment goes</h3>
+    <p class="footnote">One bar per month. Amber is the part of the payment that covered interest; green is the part that paid down what you owe. Click a bar to jump to that month.</p>
+    <div id="splitChart" class="chart split"></div>
+    <div class="legend"><span><i class="lg-int"></i>Covered interest</span><span><i class="lg-pay"></i>Paid down the balance</span></div>
+
+    <details class="all-numbers" id="ledgerDetails">
+      <summary>Every month, every number</summary>
+      <div class="tw ledger-wrap"><table class="ledger-table" id="ledgerTable"></table></div>
+    </details>
+  </section>
+
+  <details class="card assumptions-summary how-it-works">
+    <summary>How this works</summary>
+    <ul>
+      <li>Each debt uses its own interest method. "Compounds daily" (typical for credit cards) charges interest on interest each day. "Simple" (typical for car, student, and personal loans and mortgages) charges interest on the principal only; any unpaid interest carries over without earning interest. Interest is rounded to the cent each month.</li>
+      <li>Monthly payments start as suggestions, which are estimates: a card starts at a typical issuer minimum (1% of the balance plus that month's interest, at least $35) and follows it down as the balance falls; a loan starts at an estimate based on a typical term for its type. Any date based on a suggestion is an estimate too. Replace suggestions with the amounts on your statements for an accurate plan.</li>
+      <li>With the switch on, you pay the same total every month: your monthly payments plus your extra. Money freed when a debt is paid off, or when a card's payment shrinks, goes to the next debt in your order. A card's payment follows its interest, so if it ever rises above that total, the plan pays the higher amount. With the switch off, each debt keeps its own payment and only the extra moves.</li>
+      <li>In the month a debt is paid off, whatever's left of the money goes to the next debt that same month. With "Split evenly," the money that moves is shared equally among the debts still owed; anything a debt can't use in its last month is shared among the rest.</li>
+      <li>"Your payments only" uses your monthly payments with no extra. Whether a paid-off debt's payment moves to the next debt follows the switch, just like your plan.</li>
+      <li>Rates and payments are assumed to stay the same. This is a planning estimate, not financial advice.</li>
+    </ul>
+  </details>
+  <p class="disclaimer">Educational estimate only — not financial advice. Everything runs in your browser; nothing you enter leaves this page.</p>
+</main>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/debt-payoff.js"></script>
+</body>
+</html>
